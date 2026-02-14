@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Contact Swiper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Upload Screen -->
+    <div id="upload-screen" class="screen active">
+        <div class="upload-container">
+            <h1>LinkedIn Contact Swiper</h1>
+            <p class="subtitle">Importez vos contacts et triez-les en un swipe</p>
+            <div class="upload-zone" id="drop-zone">
+                <div class="upload-icon">📁</div>
+                <p>Glissez votre fichier CSV ici</p>
+                <span>ou</span>
+                <label class="upload-btn" for="csv-input">Choisir un fichier</label>
+                <input type="file" id="csv-input" accept=".csv" hidden>
+            </div>
+            <p class="hint">Format attendu : nom, prénom, entreprise, poste, catégorie, URL LinkedIn, email</p>
+        </div>
+    </div>
+
+    <!-- Swiper Screen -->
+    <div id="swiper-screen" class="screen">
+        <header>
+            <h1>Contact Swiper</h1>
+            <div class="header-controls">
+                <div class="filters">
+                    <button class="filter-btn active" data-category="all">Tous</button>
+                </div>
+                <div class="counters">
+                    <span id="counter-remaining" title="Restants">0 restants</span>
+                    <span id="counter-accepted" title="Acceptés">✓ 0</span>
+                    <span id="counter-rejected" title="Rejetés">✗ 0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="swiper-area">
+            <div id="card-stack" class="card-stack">
+                <!-- Cards injected here -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <p>Plus aucun contact à trier !</p>
+                <button class="btn" onclick="showAccepted()">Voir les contacts acceptés</button>
+            </div>
+        </main>
+
+        <div class="swipe-actions" id="swipe-actions">
+            <button class="action-btn reject" id="btn-reject" title="Passer">✗</button>
+            <button class="action-btn accept" id="btn-accept" title="Garder">✓</button>
+        </div>
+    </div>
+
+    <!-- Accepted Contacts Screen -->
+    <div id="accepted-screen" class="screen">
+        <header>
+            <button class="back-btn" onclick="showSwiper()">← Retour</button>
+            <h1>Contacts acceptés</h1>
+        </header>
+        <div id="accepted-list" class="accepted-list">
+            <!-- Accepted contacts listed here -->
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Contacter <span id="modal-name"></span></h2>
+            <div class="modal-actions">
+                <a id="modal-whatsapp" class="contact-option whatsapp" href="#" target="_blank">
+                    <span class="contact-icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+                <a id="modal-email" class="contact-option email" href="#" target="_blank">
+                    <span class="contact-icon">✉️</span>
+                    <span>Email</span>
+                </a>
+            </div>
+            <a id="modal-linkedin" class="linkedin-link" href="#" target="_blank">Voir le profil LinkedIn →</a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
