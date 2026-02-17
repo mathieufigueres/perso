@@ -438,7 +438,11 @@ dropZone.addEventListener('drop', (e) => {
     if (file) handleFile(file);
 });
 
-dropZone.addEventListener('click', () => csvInput.click());
+dropZone.addEventListener('click', (e) => {
+    // Avoid double-triggering when clicking on the label (which natively opens file dialog)
+    if (e.target.tagName === 'LABEL' || e.target.tagName === 'INPUT') return;
+    csvInput.click();
+});
 
 csvInput.addEventListener('change', () => {
     if (csvInput.files[0]) handleFile(csvInput.files[0]);
