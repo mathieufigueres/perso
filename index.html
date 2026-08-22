@@ -1,89 +1,76 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkedIn Contact Swiper</title>
+    <title>SpaResponder — Never miss a lead again</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Upload Screen -->
-    <div id="upload-screen" class="screen active">
-        <div class="upload-container">
-            <h1>LinkedIn Contact Swiper</h1>
-            <p class="subtitle">Importez vos contacts et triez-les en un swipe</p>
-            <div class="upload-zone" id="drop-zone">
-                <div class="upload-icon">📁</div>
-                <p>Glissez votre fichier CSV ici</p>
-                <span>ou</span>
-                <label class="upload-btn" for="csv-input">Choisir un fichier</label>
-                <input type="file" id="csv-input" accept=".csv" hidden>
-            </div>
-            <p class="hint">Format attendu : nom, prénom, entreprise, poste, catégorie, URL LinkedIn, email</p>
+    <header class="nav">
+        <div class="nav-inner">
+            <span class="logo">SpaResponder</span>
+            <a class="nav-cta" href="#demo">See the demo</a>
         </div>
-    </div>
+    </header>
 
-    <!-- Swiper Screen -->
-    <div id="swiper-screen" class="screen">
-        <header>
-            <h1>Contact Swiper</h1>
-            <div class="header-controls">
-                <div class="filters">
-                    <button class="filter-btn active" data-category="all">Tous</button>
+    <main>
+        <section class="hero">
+            <h1>Every missed lead gets a reply<br>before they book somewhere else.</h1>
+            <p class="subhead">
+                When a call gets missed or a form goes unanswered, your team is busy —
+                and the lead moves on to the next med spa. SpaResponder replies in minutes, automatically.
+            </p>
+            <a class="btn btn-primary" href="#demo">See it in action</a>
+        </section>
+
+        <section class="pain">
+            <h2>Inbound leads go cold fast</h2>
+            <p>
+                A missed call at 2pm. A form fill nobody saw until tomorrow. Every hour that passes,
+                the odds that lead books with someone else go up. Most med spas lose leads this way
+                every single week — not from lack of demand, but from a slow reply.
+            </p>
+        </section>
+
+        <section class="how">
+            <h2>How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <h3>A lead comes in</h3>
+                    <p>A missed call or an unanswered form submission — the moments your team can't always catch instantly.</p>
                 </div>
-                <div class="counters">
-                    <span id="counter-remaining" title="Restants">0 restants</span>
-                    <span id="counter-accepted" title="Acceptés">✓ 0</span>
-                    <span id="counter-rejected" title="Rejetés">✗ 0</span>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <h3>SpaResponder replies</h3>
+                    <p>A warm, on-brand text goes out within minutes — no lead waits on hold or wonders if anyone saw their message.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <h3>The lead books</h3>
+                    <p>They're still interested because someone got back to them fast. Your front desk picks up from there.</p>
                 </div>
             </div>
-        </header>
+        </section>
 
-        <main class="swiper-area">
-            <div id="card-stack" class="card-stack">
-                <!-- Cards injected here -->
-            </div>
-            <div id="empty-state" class="empty-state hidden">
-                <p>Plus aucun contact à trier !</p>
-                <button class="btn" onclick="showAccepted()">Voir les contacts acceptés</button>
-            </div>
-        </main>
+        <section class="demo" id="demo">
+            <h2>See it in action</h2>
+            <p class="demo-intro">This is a simulation — no real texts are sent. Click below to watch a missed lead get handled.</p>
+            <button class="btn btn-primary" id="run-demo">Simulate a missed lead</button>
+            <div class="timeline" id="timeline" aria-live="polite"></div>
+        </section>
 
-        <div class="swipe-actions" id="swipe-actions">
-            <button class="action-btn reject" id="btn-reject" title="Passer">✗</button>
-            <button class="action-btn accept" id="btn-accept" title="Garder">✓</button>
-        </div>
-    </div>
+        <section class="cta">
+            <h2>Want this for your med spa?</h2>
+            <p>We're running a handful of early demos with med spa owners right now.</p>
+            <a class="btn btn-primary" href="mailto:hello@spaResponder.example?subject=SpaResponder%20demo">Get in touch</a>
+        </section>
+    </main>
 
-    <!-- Accepted Contacts Screen -->
-    <div id="accepted-screen" class="screen">
-        <header>
-            <button class="back-btn" onclick="showSwiper()">← Retour</button>
-            <h1>Contacts acceptés</h1>
-        </header>
-        <div id="accepted-list" class="accepted-list">
-            <!-- Accepted contacts listed here -->
-        </div>
-    </div>
-
-    <!-- Contact Modal -->
-    <div id="contact-modal" class="modal hidden">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal()">✕</button>
-            <h2>Contacter <span id="modal-name"></span></h2>
-            <div class="modal-actions">
-                <a id="modal-whatsapp" class="contact-option whatsapp" href="#" target="_blank">
-                    <span class="contact-icon">💬</span>
-                    <span>WhatsApp</span>
-                </a>
-                <a id="modal-email" class="contact-option email" href="#" target="_blank">
-                    <span class="contact-icon">✉️</span>
-                    <span>Email</span>
-                </a>
-            </div>
-            <a id="modal-linkedin" class="linkedin-link" href="#" target="_blank">Voir le profil LinkedIn →</a>
-        </div>
-    </div>
+    <footer>
+        <p>SpaResponder — a missed lead responder for med spas.</p>
+    </footer>
 
     <script src="app.js"></script>
 </body>
